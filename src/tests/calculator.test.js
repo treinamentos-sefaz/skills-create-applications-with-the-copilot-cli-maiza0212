@@ -1,4 +1,12 @@
-const { addition, subtraction, multiplication, division } = require('../calculator');
+const {
+  addition,
+  subtraction,
+  multiplication,
+  division,
+  modulo,
+  power,
+  squareRoot,
+} = require('../calculator');
 
 describe('addition', () => {
   test('2 + 3 = 5', () => expect(addition(2, 3)).toBe(5));
@@ -37,5 +45,30 @@ describe('division', () => {
   });
   test('zero dividido por zero lança erro', () => {
     expect(() => division(0, 0)).toThrow();
+  });
+});
+
+describe('modulo', () => {
+  test('10 % 3 = 1', () => expect(modulo(10, 3)).toBe(1));
+  test('divisão exata', () => expect(modulo(10, 5)).toBe(0));
+  test('dividendo negativo', () => expect(modulo(-10, 3)).toBe(-1));
+  test('módulo por zero lança erro', () => {
+    expect(() => modulo(10, 0)).toThrow('Módulo por zero não é permitido.');
+  });
+});
+
+describe('power', () => {
+  test('2 ^ 8 = 256', () => expect(power(2, 8)).toBe(256));
+  test('expoente zero', () => expect(power(5, 0)).toBe(1));
+  test('expoente negativo', () => expect(power(2, -1)).toBe(0.5));
+  test('base negativa', () => expect(power(-2, 3)).toBe(-8));
+});
+
+describe('squareRoot', () => {
+  test('raiz de 16 = 4', () => expect(squareRoot(16)).toBe(4));
+  test('raiz de 0', () => expect(squareRoot(0)).toBe(0));
+  test('raiz não exata', () => expect(squareRoot(2)).toBeCloseTo(1.41421356));
+  test('número negativo lança erro', () => {
+    expect(() => squareRoot(-4)).toThrow('Não é possível calcular a raiz quadrada de número negativo.');
   });
 });
